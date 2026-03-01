@@ -1,0 +1,673 @@
+/* ============================================
+   Modern Professional Todo App Styles
+   Responsive Design: Mobile | Tablet | Desktop
+   ============================================ */
+
+/* --------------------------------------------
+   App Container & Layout
+   -------------------------------------------- */
+.app {
+  min-height: 100vh;
+  padding: var(--space-6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------
+   Header Section
+   -------------------------------------------- */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  animation: fadeInDown 0.6s ease;
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: var(--gray-900);
+  background-clip: initial;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+  text-shadow: none;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--gray-900);
+  font-weight: 500;
+}
+
+/* --------------------------------------------
+   Statistics Cards
+   -------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--gray-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: var(--transition-normal);
+}
+
+.stat-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-top: var(--space-2);
+}
+
+/* --------------------------------------------
+   Add Todo Form - Glassmorphism Card
+   -------------------------------------------- */
+.add-todo-form {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  background: var(--gradient-card);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease 0.2s both;
+  border: 2px solid var(--primary-light);
+}
+
+.add-todo-input {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--gray-700);
+  background: var(--white);
+  transition: var(--transition-normal);
+}
+
+.add-todo-input::placeholder {
+  color: var(--gray-400);
+}
+
+.add-todo-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* --------------------------------------------
+   Button Styles
+   -------------------------------------------- */
+.btn-add,
+.btn-edit,
+.btn-delete,
+.btn-save,
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-add {
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: var(--space-4) var(--space-6);
+  font-size: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-add:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn-add:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-edit {
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: var(--warning);
+  color: var(--white);
+}
+
+.btn-edit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-delete {
+  background: var(--gray-100);
+  color: var(--gray-600);
+}
+
+.btn-delete:hover {
+  background: var(--gradient-danger);
+  color: var(--white);
+}
+
+.btn-save {
+  background: var(--gradient-success);
+  color: var(--white);
+}
+
+.btn-save:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-cancel {
+  background: var(--gray-200);
+  color: var(--gray-600);
+}
+
+.btn-cancel:hover {
+  background: var(--gray-300);
+}
+
+/* --------------------------------------------
+   Todo List
+   -------------------------------------------- */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+/* --------------------------------------------
+   Todo Item - Glassmorphism Card
+   -------------------------------------------- */
+.todo-item {
+  background: var(--gradient-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-light);
+  transition: all var(--transition-normal);
+  overflow: hidden;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.todo-item.completed {
+  opacity: 0.75;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--gray-400);
+}
+
+.todo-item.completed .todo-checkbox {
+  background: var(--gradient-success);
+  border-color: var(--success);
+}
+
+/* --------------------------------------------
+   View Mode Layout
+   -------------------------------------------- */
+.todo-view-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+
+.todo-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Custom Checkbox */
+.todo-checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.todo-checkbox:checked {
+  background: var(--gradient-success);
+  border-color: var(--success);
+}
+
+.todo-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.todo-checkbox:hover:not(:checked) {
+  border-color: var(--primary-dark);
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  cursor: pointer;
+  word-break: break-word;
+  line-height: 1.5;
+  transition: color var(--transition-fast);
+}
+
+.todo-text:hover {
+  color: var(--primary-dark);
+}
+
+/* --------------------------------------------
+   Edit Mode Layout
+   -------------------------------------------- */
+.todo-edit-mode {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-3);
+  background: var(--gray-50);
+}
+
+.todo-edit-input {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  background: var(--white);
+  transition: var(--transition-normal);
+}
+
+.todo-edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* --------------------------------------------
+   Actions Container
+   -------------------------------------------- */
+.todo-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------
+   Empty State
+   -------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  background: var(--gradient-card);
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--primary);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+.empty-state p {
+  font-size: 1.25rem;
+  color: var(--gray-700);
+  font-weight: 600;
+}
+
+.empty-state::before {
+  content: '📝';
+  display: block;
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}
+
+/* --------------------------------------------
+   Animations
+   -------------------------------------------- */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------
+   TABLET RESPONSIVE (768px - 1024px)
+   -------------------------------------------- */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  .app {
+    padding: var(--space-6);
+  }
+  
+  .container {
+    max-width: 680px;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .stats {
+    gap: var(--space-3);
+  }
+  
+  .stat-item {
+    padding: var(--space-4);
+  }
+  
+  .stat-item strong {
+    font-size: 1.75rem;
+  }
+}
+
+/* --------------------------------------------
+   MOBILE RESPONSIVE (up to 768px)
+   -------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .app {
+    padding: var(--space-4);
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+  
+  .container {
+    max-width: 100%;
+  }
+  
+  /* Header */
+  .header {
+    margin-bottom: var(--space-6);
+  }
+  
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  /* Stats - Stack vertically on mobile */
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+  
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+    text-align: left;
+  }
+  
+  .stat-item strong {
+    margin-top: 0;
+    font-size: 1.5rem;
+  }
+  
+  /* Add Form */
+  .add-todo-form {
+    flex-direction: column;
+    padding: var(--space-4);
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+  
+  .add-todo-input {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+  
+  .btn-add {
+    width: 100%;
+    padding: var(--space-4);
+    justify-content: center;
+  }
+  
+  /* Todo Item - Full width layout */
+  .todo-view-mode {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+  
+  .todo-content {
+    width: 100%;
+    gap: var(--space-3);
+  }
+  
+  .todo-text {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  
+  .todo-checkbox {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .todo-actions {
+    width: 100%;
+    justify-content: stretch;
+    gap: var(--space-3);
+  }
+  
+  .btn-edit,
+  .btn-delete,
+  .btn-save,
+  .btn-cancel {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+  }
+  
+  /* Edit Mode */
+  .todo-edit-mode {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  
+  .todo-edit-input {
+    width: 100%;
+    font-size: 16px;
+  }
+  
+  /* Empty State */
+  .empty-state {
+    padding: var(--space-10) var(--space-6);
+  }
+  
+  .empty-state p {
+    font-size: 1.125rem;
+  }
+}
+
+/* --------------------------------------------
+   SMALL MOBILE (up to 380px)
+   -------------------------------------------- */
+@media screen and (max-width: 380px) {
+  .app {
+    padding: var(--space-3);
+  }
+  
+  .header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .add-todo-form,
+  .todo-item,
+  .stat-item,
+  .empty-state {
+    border-radius: var(--radius-md);
+  }
+  
+  .todo-actions {
+    flex-wrap: wrap;
+  }
+  
+  .btn-edit,
+  .btn-delete {
+    flex: 1 1 calc(50% - var(--space-2));
+  }
+}
+
+/* --------------------------------------------
+   DESKTOP LARGE (1440px+)
+   -------------------------------------------- */
+@media screen and (min-width: 1440px) {
+  .container {
+    max-width: 800px;
+  }
+  
+  .header h1 {
+    font-size: 3.5rem;
+  }
+  
+  .todo-text {
+    font-size: 1.125rem;
+  }
+}
+
+/* --------------------------------------------
+   Landscape Mobile Optimization
+   -------------------------------------------- */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .app {
+    padding: var(--space-4);
+  }
+  
+  .header {
+    margin-bottom: var(--space-4);
+  }
+  
+  .header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: var(--space-4);
+  }
+  
+  .stat-item {
+    padding: var(--space-3);
+  }
+  
+  .add-todo-form {
+    flex-direction: row;
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* --------------------------------------------
+   Reduced Motion Preference
+   -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
