@@ -2,6 +2,10 @@
 
 A clean, modern Todo List application built with React and Vite. It supports creating, editing, completing, and deleting tasks with automatic persistence using `localStorage`.
 
+## Live Demo
+
+https://todoappsharon.netlify.app/
+
 ## Tech Stack
 
 - React
